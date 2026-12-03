@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botlog Dev Backups</title>
+<style>body{font:18px/1.6 system-ui,sans-serif;max-width:48rem;margin:3rem auto;padding:0 1.5rem;color:#18212a}aside{padding:1rem;background:#fff4cd;border-left:4px solid #947000}a{color:#064da3}</style>
+<main>
+<h1>Botlog Dev Backups</h1>
+<p>A private utility for backing up and recovering the owner's Botlog development database. It is not a public signup service.</p>
+<p>The utility uses PostgreSQL tools to create database snapshots and rclone to encrypt them before uploading to the owner's Google Drive. Recovery downloads and decrypts a selected backup into an isolated database for verification.</p>
+<p>The Google Drive authorization requests <code>drive.file</code>, which allows access to files created or explicitly opened with this application. The configured backup workflow works with its dedicated backup folder.</p>
+<p>Google Drive contains encrypted database archives, encrypted filenames and backup metadata. The decryption keys are kept separately by the owner.</p>
+<p><a href="privacy.html">Privacy information</a></p>
+<p>Support: use the developer support email displayed on the Google consent screen.</p>
+</main>
+</html>
