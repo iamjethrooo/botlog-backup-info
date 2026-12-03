@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botlog Dev Backups privacy information</title>
+<style>body{font:18px/1.6 system-ui,sans-serif;max-width:48rem;margin:3rem auto;padding:0 1.5rem;color:#18212a}aside{padding:1rem;background:#fff4cd;border-left:4px solid #947000}a{color:#064da3}</style>
+<main>
+<h1>Privacy information</h1>
+<p>Last updated December 3, 2026 for Botlog Dev Backups, a personal database backup utility.</p>
+<h2>Google Drive access</h2>
+<p>The application uses the Google Drive <code>drive.file</code> permission. Its backup workflow creates and manages encrypted backups in a dedicated folder. It checks available storage quota, uploads and verifies backups, downloads selected recovery points, and removes expired application backups under the configured retention policy. It does not request full access to all files in the account.</p>
+<h2>Data and credentials</h2>
+<p>Database archives contain the selected Botlog database, including stored application records. rclone crypt encrypts archive contents, filenames and backup metadata before uploading them to Google Drive. Google receives the encrypted files and the account and storage information required to operate Drive.</p>
+<p>OAuth credentials and refresh tokens are stored in protected operator configuration on the owner's computer or server. Encryption passwords are kept separately and must also be preserved in an independent recovery kit. Anyone holding those credentials or keys may gain access to the corresponding backups.</p>
+<h2>Monitoring</h2>
+<p>Healthchecks receives job success/failure signals. A dedicated private Discord webhook receives sanitized failure and recovery messages. The monitoring workflow does not send database archives, row contents, raw child-process logs, OAuth credentials or encryption keys to either monitoring service. Healthchecks holds the dedicated Discord webhook URL so it can post missed-run alerts while the database host is offline.</p>
+<h2>Retention and control</h2>
+<p>Configured completed local backups expire after 24 hours. Remote retention selects 48 recent snapshots, 14 daily points and 4 weekly points, with overlaps counted once. Designated recovery points remain until the owner releases them. Retention runs only after a new backup succeeds.</p>
+<p>The owner can revoke the application's Google authorization through the Google account security settings. Revocation stops future authorized access; it does not itself delete existing backup files. The owner controls deletion and retention of those files and local recovery copies.</p>
+<p>The implemented utility does not use Google user data for advertising, sale or model training.</p>
+<p>Questions: contact the developer using the support email shown on the Google consent screen.</p>
+<p><a href="index.html">About Botlog Dev Backups</a></p>
+</main>
+</html>
